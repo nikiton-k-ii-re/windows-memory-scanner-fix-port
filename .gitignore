@@ -1,0 +1,12 @@
+# Build output
+cmake-build-*/
+build/
+out/
+
+# IDE metadata
+.idea/
+
+# Compiled binaries
+*.exe
+*.obj
+*.pdb
