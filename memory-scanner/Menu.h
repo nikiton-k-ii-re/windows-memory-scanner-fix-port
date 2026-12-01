@@ -5,3 +5,4 @@
 #include <windows.h>
 
 void RunMenu(HANDLE hProcess, ScanSession& session);
+void SelectLanguage();

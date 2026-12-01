@@ -5,6 +5,7 @@ out/
 
 # IDE metadata
 .idea/
+.vs/
 
 # Compiled binaries
 *.exe

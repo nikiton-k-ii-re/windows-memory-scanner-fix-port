@@ -3,6 +3,41 @@
 #include "Scanner.h"
 
 #include <iostream>
+#include <limits>
+#include <string>
+#include <clocale>
+
+
+
+
+int language = 1;
+
+
+
+void SelectLanguage() {
+    int choice = 0;
+    std::cout << "Select language / Выберите язык:\n"
+                 "1. English\n"
+                 "2. Русский\n"
+                 "Choice / Выбор: " << std::endl;
+
+    if (!(std::cin >> choice)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        return;
+    }
+
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    if (!std::cin.good()) {
+        return;
+    }
+
+    if (choice == 1 || choice == 2) {
+        return;
+    }
+}
+
+
 
 void PrintMainMenu() {
     std::cout << std::endl;
@@ -26,7 +61,19 @@ void RunMenu(HANDLE hProcess, ScanSession& session) {
 
     while (menuChoice != 0) {
         PrintMainMenu();
-        std::cin >> menuChoice;
+        if (!(std::cin >> menuChoice)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            if (!std::cin.good()) {
+                break;
+            }
+            menuChoice = -1;
+            continue;
+        }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (!std::cin.good()) {
+            break;
+        }
 
         if (menuChoice == 1) {
             ReadAddress(hProcess);

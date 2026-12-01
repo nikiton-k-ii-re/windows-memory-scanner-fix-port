@@ -9,3 +9,7 @@ add_executable(memory_scanner
         Scanner.cpp
         Menu.cpp
 )
+
+if(WIN32)
+    target_compile_definitions(memory_scanner PRIVATE NOMINMAX)
+endif()

@@ -11,3 +11,6 @@ void InitialScan(HANDLE hProcess, ScanSession& session, bool exactScan);
 void NextScanChanged(HANDLE hProcess, ScanSession& session, int filterChoice);
 void EditMemoryByAddress(HANDLE hProcess);
 void EditMemoryFromMatch(HANDLE hProcess, ScanSession& session);
+
+
+extern int language;
