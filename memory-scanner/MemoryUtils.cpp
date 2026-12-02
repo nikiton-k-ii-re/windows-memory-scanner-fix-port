@@ -1,5 +1,5 @@
 #include "MemoryUtils.h"
-
+#include "Scanner.h"
 #include <cstring>
 #include <iostream>
 
@@ -65,13 +65,14 @@ std::string TypeName(int typeChoice) {
 
 void PrintTypeMenu() {
     std::cout << std::endl;
-    std::cout << "Value type" << std::endl;
-    std::cout << "  1) int    - 4 bytes, whole numbers like 100" << std::endl;
-    std::cout << "  2) float  - 4 bytes, decimals like 3.5f" << std::endl;
-    std::cout << "  3) double - 8 bytes, decimals like 42.23" << std::endl;
-    std::cout << "  4) string - text bytes like Dave" << std::endl;
-    std::cout << "Choice: ";
+    std::cout << (language == 2 ? "Тип значения" : "Value type") << std::endl;
+    std::cout << (language == 2 ? "  1) int    - 4 байта, целые числа, например 100" : "  1) int    - 4 bytes, whole numbers like 100") << std::endl;
+    std::cout << (language == 2 ? "  2) float  - 4 байта, дробные числа, например 3.5f" : "  2) float  - 4 bytes, decimals like 3.5f") << std::endl;
+    std::cout << (language == 2 ? "  3) double - 8 байт, дробные числа, например 42.23" : "  3) double - 8 bytes, decimals like 42.23") << std::endl;
+    std::cout << (language == 2 ? "  4) string - текстовые байты, например Dave" : "  4) string - text bytes like Dave") << std::endl;
+    std::cout << (language == 2 ? "Выбор: " : "Choice: ");
 }
+
 
 std::vector<char> GetValueBytesFromUser(int typeChoice, size_t& valueSize) {
     std::vector<char> bytes;
@@ -80,33 +81,36 @@ std::vector<char> GetValueBytesFromUser(int typeChoice, size_t& valueSize) {
         int value;
         valueSize = sizeof(value);
 
-        std::cout << "Enter int value:" << std::endl;
+        std::cout << (language == 2 ? "Введите значение типа int:" : "Enter int value:") << std::endl;
         std::cin >> value;
 
         bytes.resize(valueSize);
         std::memcpy(bytes.data(), &value, valueSize);
-    } else if (typeChoice == 2) {
+    }
+    else if (typeChoice == 2) {
         float value;
         valueSize = sizeof(value);
 
-        std::cout << "Enter float value:" << std::endl;
+        std::cout << (language == 2 ? "Введите значение типа float:" : "Enter float value:") << std::endl;
         std::cin >> value;
 
         bytes.resize(valueSize);
         std::memcpy(bytes.data(), &value, valueSize);
-    } else if (typeChoice == 3) {
+    }
+    else if (typeChoice == 3) {
         double value;
         valueSize = sizeof(value);
 
-        std::cout << "Enter double value:" << std::endl;
+        std::cout << (language == 2 ? "Введите значение типа double:" : "Enter double value:") << std::endl;
         std::cin >> value;
 
         bytes.resize(valueSize);
         std::memcpy(bytes.data(), &value, valueSize);
-    } else if (typeChoice == 4) {
+    }
+    else if (typeChoice == 4) {
         std::string value;
 
-        std::cout << "Enter string value:" << std::endl;
+        std::cout << (language == 2 ? "Введите строковое значение (string):" : "Enter string value:") << std::endl;
         std::cin >> value;
 
         valueSize = value.size();
