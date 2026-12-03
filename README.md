@@ -4,6 +4,8 @@
 
 This is a small C++ lab for learning how Windows process memory scanning works. The scanner attaches to a local test process, walks readable memory regions, reads raw bytes, interprets them as typed values, and can edit memory at a chosen address.
 
+Modded by n1kiton, addef buffer save and russian language
+
 The project is meant for controlled local testing with the included `test-target` program.
 
 ## Features
